@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: inf232-stress-sommeil
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inf232-db
+          property: connectionString
+
+databases:
+  - name: inf232-db
+    plan: free

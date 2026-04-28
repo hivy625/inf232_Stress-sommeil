@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+
+<h3 class="fw-bold mb-4" style="color:#1a1a2e;">
+  📊 Tableau de bord — Analyse de l'insomnie
+</h3>
+
+{% if stats %}
+
+  <!-- Cartes statistiques -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Individus analysés</p>
+        <h3 class="fw-bold text-primary">{{ stats.total }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Cas d'insomnie</p>
+        <h3 class="fw-bold text-danger">{{ stats.nb_insomnie }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Taux d'insomnie</p>
+        <h3 class="fw-bold text-warning">{{ stats.taux_insomnie }} %</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Âge moyen</p>
+        <h3 class="fw-bold text-info">{{ stats.age_moyen }} ans</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Sommeil moyen</p>
+        <h3 class="fw-bold text-secondary">{{ stats.sommeil_moyen }} h</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Stress élevé</p>
+        <h3 class="fw-bold text-danger">{{ stats.pct_stress_eleve }} %</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-stat shadow-sm p-3 text-center">
+        <p class="text-muted mb-1">Écrans avant le coucher</p>
+        <h3 class="fw-bold text-warning">{{ stats.pct_ecrans }} %</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Graphiques -->
+  <div class="row g-4">
+    {% for graphique in graphiques %}
+    <div class="col-md-6">
+      <div class="card shadow-sm p-3">
+        {{ graphique | safe }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="text-center py-5 text-muted">
+    <p class="fs-5">Aucune donnée à analyser.</p>
+    <a href="/formulaire" class="btn btn-danger">
+      Saisir le premier individu
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}

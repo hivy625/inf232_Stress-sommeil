@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+
+<div class="text-center py-4">
+  <h1 class="fw-bold" style="color:#1a1a2e;">
+    😴 Étude sur le Taux d'Insomnie
+  </h1>
+  <p class="text-muted fs-5">
+    Analyse sur une population de 100 individus — INF 232 EC2
+  </p>
+</div>
+
+<!-- Barre de progression -->
+<div class="card shadow-sm p-4 mb-4">
+  <div class="d-flex justify-content-between mb-2">
+    <span class="fw-semibold">Progression de la collecte</span>
+    <span class="fw-bold">{{ total }} / 100 individus</span>
+  </div>
+  <div class="progress" style="height: 25px; border-radius: 10px;">
+    <div class="progress-bar progress-bar-insomnie progress-bar-striped
+                progress-bar-animated"
+         style="width: {{ total }}%;">
+      {{ total }}%
+    </div>
+  </div>
+</div>
+
+<!-- Cartes statistiques -->
+<div class="row g-3 mb-4">
+
+  <div class="col-md-4">
+    <div class="card card-stat shadow-sm p-4 text-center">
+      <p class="text-muted mb-1">Individus enregistrés</p>
+      <h2 class="fw-bold text-primary">{{ total }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card card-stat shadow-sm p-4 text-center">
+      <p class="text-muted mb-1">Cas d'insomnie</p>
+      <h2 class="fw-bold text-danger">{{ insomnie }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card card-stat shadow-sm p-4 text-center">
+      <p class="text-muted mb-1">Taux d'insomnie</p>
+      <h2 class="fw-bold text-warning">{{ taux }} %</h2>
+    </div>
+  </div>
+
+</div>
+
+<!-- Boutons -->
+<div class="d-flex justify-content-center gap-3 mt-3">
+  {% if total < 100 %}
+  <a href="/formulaire" class="btn btn-danger btn-lg px-5">
+    ➕ Saisir un individu
+  </a>
+  {% endif %}
+  <a href="/dashboard" class="btn btn-outline-dark btn-lg px-5">
+    📊 Voir le dashboard
+  </a>
+</div>
+
+{% endblock %}

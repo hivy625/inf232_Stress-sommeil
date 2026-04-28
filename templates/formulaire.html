@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm p-4">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold mb-0" style="color:#1a1a2e;">
+          📋 Saisie individu n° {{ total + 1 }}
+        </h3>
+        <span class="badge bg-danger fs-6">{{ total }} / 100</span>
+      </div>
+
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Âge</label>
+            {{ form.age(class="form-control", placeholder="Ex: 25") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Sexe</label>
+            {{ form.sexe(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Profession</label>
+            {{ form.profession(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Durée moyenne de sommeil (heures)
+            </label>
+            {{ form.duree_sommeil(class="form-control", placeholder="Ex: 6.5") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Difficulté à s'endormir
+            </label>
+            {{ form.difficulte_endormir(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Souffre d'insomnie</label>
+            {{ form.souffre_insomnie(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Niveau de stress</label>
+            {{ form.niveau_stress(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              Écrans avant le coucher
+            </label>
+            {{ form.ecrans_avant_lit(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Fatigue diurne</label>
+            {{ form.fatigue_diurne(class="form-select") }}
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Impact sur le travail</label>
+            {{ form.impact_travail(class="form-select") }}
+          </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-danger px-4">
+            ✅ Enregistrer
+          </button>
+          <a href="/donnees" class="btn btn-outline-secondary px-4">
+            Voir les données
+          </a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
