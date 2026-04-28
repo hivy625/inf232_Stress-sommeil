@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: inf232-stress-sommeil
+    name: Wansi_Womeni_Hivana_Grace-24F2912
     env: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
